@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X--O</title>
+   
+   <!--CSS-->
+
+ <style>
+        body
+       {
+            background-color:#a6a1d8;
+        }
+
+        h1, h2
+       { 
+            font-family: 'Arial';
+            color: #440b13;
+            text-align: center;
+            
+        }
+
+        #board, table, tr, td
+       {
+            border: 1px solid #000;
+            border-collapse: collapse;
+            margin: auto;
+            background-color:#896699 ;
+            min-width: 300px;
+            min-height: 300px;
+            width: 300px;
+            height: 300px;
+            box-shadow: 0 0 15px#97849e;
+        }
+
+        td
+       {
+            width: 100px;
+            height: 100px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 80px;
+            font-weight: bold;
+            color: #dcd9d2;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        td:hover
+       {
+            background-color:  #617999 ;
+        }
+
+        #restartButton
+       {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40px;
+            width: 150px;
+            background-color: #300404;
+            border: 1px solid #000;
+            border-radius: 40px;
+            font-size: 18px;
+            color: #bdb8c5;
+            font-family: 'Garamond', serif;
+        }
+
+        #restartButton:hover
+       {
+            background-color: #2e3d0b;
+            color: #d2d8dc;
+        }
+
+        #endGame 
+        {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+
+ </style>
+</head>
+<body>
+        <!--HTML-->
+    <div id="title">
+        <h1 id="h1">WELCOME TO X -- O GAME!! </h1><hr>
+        <h2 id="turn"></h2>
+        <h2 id="h2"> </h2>
+        <br><br>
+    </div>
+
+    <table class="board">
+        <tr>
+            <td id="square1" onclick="clicker('square1')"></td>
+            <td id="square2" onclick="clicker('square2')"></td>
+            <td id="square3" onclick="clicker('square3')"></td>
+        </tr>
+        <tr>
+            <td id="square4" onclick="clicker('square4')"></td>
+            <td id="square5" onclick="clicker('square5')"></td>
+            <td id="square6" onclick="clicker('square6')"></td>
+        </tr>
+        <tr>
+            <td id="square7" onclick="clicker('square7')"></td>
+            <td id="square8" onclick="clicker('square8')"></td>
+            <td id="square9" onclick="clicker('square9')"></td>
+        </tr>
+    </table><br><br>
+
+    <div id="endGame">
+        <input type="button" value="Restart" id="restartButton" onclick="restart()"/>
+    </div>
+
+
+          <!--JS-->
+    <script>
+
+        //μεταβλητές
+        var square1, square2, square3, square4, square5, square6, square7, square8, square9;
+        var moves = 0;
+
+        var IDs = ["square1","square2","square3","square4","square5","square6","square7","square8","square9"];
+         
+        function clicker(id) //συναρτηση που δουλεύει οταν πατιέται ενα td του πίνακα
+        {
+            
+            if (document.getElementById(id).innerHTML !== "")  //ελέγχει αν το td εχει ήδη τιμή, αν εχει δεν γίνεται τίποτα με αποτέλεσμα να μην αφήνει τον παίκτη να παίξει στο ίδιο td
+            {
+                return; 
+            }
+
+             
+            if (moves % 2 == 0) //αλλαγή των 2 παικτών
+            {
+                document.getElementById(id).innerHTML="X";
+            } else 
+            {
+                document.getElementById(id).innerHTML="O";
+            }
+
+            document.getElementById(id).onclick=null;
+            moves++;
+           
+            if (moves == 9) // αν οι κινησεις ειναι 9 και δεν εχει κερδισει κανεις τοτε ειναι ισσοπαλια
+            {
+                userX();
+                document.getElementById("h2").innerHTML="IT IS A DRAW!";
+                unclick();
+
+            }
+           updateTurn();
+            userX();
+        }
+
+        function state() //κατάσταση πίνακα
+        {
+            square1=document.getElementById("square1").innerHTML;
+            square2=document.getElementById("square2").innerHTML;
+            square3=document.getElementById("square3").innerHTML;
+            square4=document.getElementById("square4").innerHTML;
+            square5=document.getElementById("square5").innerHTML;
+            square6=document.getElementById("square6").innerHTML;
+            square7=document.getElementById("square7").innerHTML;
+            square8=document.getElementById("square8").innerHTML;
+            square9=document.getElementById("square9").innerHTML;
+        }
+
+        function userX() // ελεγχος για τον x
+        {
+            state();
+
+            if (square1=="X" && square2=="X" && square3=="X") {
+                document.getElementById("h2").innerHTML="USER X WINS!";
+                unclick();
+            }
+
+            if (square4=="X" && square5=="X" && square6=="X") {
+                document.getElementById("h2").innerHTML="USER X WINS!";
+                unclick();
+            }
+
+            if (square7=="X" && square8=="X" && square9=="X") {
+                document.getElementById("h2").innerHTML="USER X WINS!";
+                unclick();
+            }
+
+            if (square1=="X" && square5=="X" && square9=="X") {
+                document.getElementById("h2").innerHTML="USER X WINS!";
+                unclick();
+            }
+
+            if (square1=="X" && square4=="X" && square7=="X") {
+                document.getElementById("h2").innerHTML="USER X WINS!";
+                unclick();
+            }
+
+            if (square2=="X" && square5=="X" && square8=="X") {
+                document.getElementById("h2").innerHTML="USER X WINS!";
+                unclick();
+            }
+
+            if (square3=="X" && square6=="X" && square9=="X") {
+                document.getElementById("h2").innerHTML="USER X WINS!";
+                unclick();
+            }
+
+            if (square7=="X" && square5=="X" && square3=="X") {
+                document.getElementById("h2").innerHTML="USER X WINS!";
+                unclick();
+            }
+
+            userO();
+        }
+
+        function userO()//έλεγχος για τον o
+       {
+            if (square1=="O" && square2=="O" && square3=="O") {
+                document.getElementById("h2").innerHTML="USER O WINS!";
+                unclick();
+            }
+
+            if (square4=="O" && square5=="O" && square6=="O") {
+                document.getElementById("h2").innerHTML="USER O WINS!";
+                unclick();
+            }
+
+            if (square7=="O" && square8=="O" && square9=="O") {
+                document.getElementById("h2").innerHTML="USER O WINS!";
+                unclick();
+            }
+
+            if (square1=="O" && square5=="O" && square9=="O") {
+                document.getElementById("h2").innerHTML="USER O WINS!";
+                unclick();
+            }
+
+            if (square1=="O" && square4=="O" && square7=="O") {
+                document.getElementById("h2").innerHTML="USER O WINS!";
+                unclick();
+            }
+
+            if (square2=="O" && square5=="O" && square8=="O") {
+                document.getElementById("h2").innerHTML="USER O WINS!";
+                unclick();
+            }
+
+            if (square3=="O" && square6=="O" && square9=="O") {
+                document.getElementById("h2").innerHTM="USER O WINS!";
+                unclick();
+            }
+
+            if (square7=="O" && square5=="O" && square3=="O") 
+            {
+                document.getElementById("h2").innerHTML="USER O WINS!";
+                unclick();
+            }
+        }
+
+            function updateTurn()// ελέγχει και ενημερώνει ποιός από τους 2 παίκτες έχει σειρά
+        {
+            if (document.getElementById("h2").innerHTML.includes("WINS") || document.getElementById("h2").innerHTML === "IT IS A DRAW!") 
+            {
+                
+                document.getElementById("turn").innerHTML= " ";
+            } else
+           {
+                // δείχνει ποιος εχει σειρά
+                if (moves % 2 == 0) 
+                {
+                    document.getElementById("turn").innerHTML="X's turn";
+                } else 
+                {
+                    document.getElementById("turn").innerHTML="O's turn";
+                }
+            }
+        }
+         
+        function unclick() //δεν αφηνει τους παίκτες να κάνουν click πανω σε td οταν εχει νικησει κάποιος ή ειναι ισσοπαλία
+        {
+            for (let i = 0; i < IDs.length; i++)
+            {
+                document.getElementById(IDs[i]).onclick=null;
+            }
+        }
+
+     
+        function restart() //επανεκίνηση
+        {
+            location.reload();
+        }
+
+    </script>
+
+</body>
+</html>
